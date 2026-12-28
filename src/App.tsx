@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { ArrowRight, Code2, Film, Globe, ImageIcon, MapPin, PhoneCall, PlayCircle, ReceiptText, Rocket, SlidersHorizontal, Users, Video, Wifi } from 'lucide-react';
+import { Analytics } from '@vercel/analytics/react';
 import { api, ApiError, type AuthConfigResponse, type AuthPortalScope, setStoredToken } from './lib/api';
 import {
   canAccessAdminPortal,
@@ -410,6 +411,7 @@ export default function App() {
             trackStandalone ? undefined : (code) => openTrackingView(code, false)
           }
         />
+        <Analytics />
       </MotionConfig>
     );
   }
@@ -441,6 +443,7 @@ export default function App() {
           }}
           onOpenPublicTracker={openTrackingView}
         />
+        <Analytics />
       </MotionConfig>
     );
   }
@@ -872,6 +875,7 @@ export default function App() {
           />
         )}
       </DashboardLayout>
+      <Analytics />
     </MotionConfig>
   );
 }
